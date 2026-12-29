@@ -16,4 +16,4 @@ Use GitHub Issues with the provided templates.
 
 ## Contact
 
-Helbert Paranhos / Strat Academy — contato@helbertparanhos.com.br
+Helbert Paranhos — contato@helbertparanhos.com.br

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { z } from "zod";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
@@ -12,11 +13,10 @@ import {
   McpError,
   ErrorCode,
 } from "@modelcontextprotocol/sdk/types.js";
-import { zodToJsonSchema } from "zod-to-json-schema";
 import { ResendClient, ResendError } from "./client.js";
 import { allTools, toolsByName } from "./tools/index.js";
 
-const VERSION = "1.0.1";
+const VERSION = "1.0.2";
 
 /**
  * Minimal zero-dependency .env loader. Looks for a `.env` next to the package
@@ -94,7 +94,19 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
   tools: allTools.map((t) => ({
     name: t.name,
     description: t.description,
-    inputSchema: zodToJsonSchema(t.schema, { target: "jsonSchema7" }) as Record<string, unknown>,
+    inputSchema: z.toJSONSchema(t.schema, {
+    target: "draft-7",
+    io: "input",
+    unrepresentable: "any",
+    // Zod 4 omits additionalProperties on plain objects in "input" mode; keep the explicit
+    // `false` so the model does not invent fields. .catchall/.passthrough objects stay open.
+    override: (ctx) => {
+      const zdef = (ctx.zodSchema as any)._zod?.def;
+      if (zdef?.type === "object" && zdef.catchall === undefined) {
+        ctx.jsonSchema.additionalProperties = false;
+      }
+    },
+  }) as Record<string, unknown>,
     annotations: {
       title: humanizeTitle(t.name),
       readOnlyHint: !t.mutating,

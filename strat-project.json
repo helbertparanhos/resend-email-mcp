@@ -4,7 +4,7 @@
   "type": "mcp-server",
   "description": "O MCP mais completo para a API do Resend — envio, domínios, contatos, broadcasts, templates, webhooks + camada de debug/diagnóstico.",
   "status": "stable",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "visibility": "public",
   "install": "npx -y resend-email-mcp",
   "homepage": "https://www.npmjs.com/package/resend-email-mcp",
@@ -19,8 +19,8 @@
   ],
   "depends_on": [],
   "tags": ["mcp", "resend", "email", "deliverability"],
-  "owner": "Helbert Paranhos / Strat Academy",
+  "owner": "Helbert Paranhos",
   "tools": 75,
   "resources": 2,
-  "updated": "2026-06-08"
+  "updated": "2026-12-29"
 }

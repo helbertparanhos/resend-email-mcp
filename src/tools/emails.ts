@@ -135,7 +135,7 @@ const singleEmailFields = z.object({
   headers: customHeadersSchema.optional(),
   templateId: z.string().optional().describe("Send using a saved template instead of html/text"),
   templateData: z
-    .record(z.unknown())
+    .record(z.string(), z.unknown())
     .optional()
     .describe("Variables to interpolate into the template"),
 });

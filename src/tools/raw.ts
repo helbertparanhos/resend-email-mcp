@@ -19,11 +19,11 @@ export const rawTools = [
         .string()
         .describe('Endpoint path starting with "/", e.g. "/emails" or "/domains/{id}"'),
       body: z
-        .record(z.unknown())
+        .record(z.string(), z.unknown())
         .optional()
         .describe("JSON request body for POST/PATCH/PUT"),
       query: z
-        .record(z.union([z.string(), z.number(), z.boolean()]))
+        .record(z.string(), z.union([z.string(), z.number(), z.boolean()]))
         .optional()
         .describe("Query-string parameters"),
     }),

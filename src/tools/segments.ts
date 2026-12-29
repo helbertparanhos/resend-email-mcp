@@ -10,7 +10,7 @@ export const segmentTools = [
     schema: z.object({
       name: z.string().describe("Segment name"),
       filter: z
-        .record(z.unknown())
+        .record(z.string(), z.unknown())
         .optional()
         .describe("Optional filter rules object defining segment membership"),
     }),

@@ -76,7 +76,7 @@ export const emailRecipient = z
 
 /** Custom email headers — values must not contain CR/LF (header-injection guard). */
 export const customHeadersSchema = z
-  .record(z.string().regex(/^[^\r\n]*$/, "Header values must not contain CR or LF"))
+  .record(z.string(), z.string().regex(/^[^\r\n]*$/, "Header values must not contain CR or LF"))
   .describe('Custom headers, e.g. {"X-Entity-Ref-ID": "123"}');
 
 export const attachmentSchema = z
