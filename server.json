@@ -3,7 +3,7 @@
   "name": "io.github.helbertparanhos/resend-email-mcp",
   "description": "Complete Resend email MCP: full API coverage + debug layer (deliverability, DNS, bounces).",
   "title": "Resend Email MCP",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "repository": {
     "url": "https://github.com/helbertparanhos/resend-email-mcp",
     "source": "github"
@@ -13,7 +13,7 @@
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "resend-email-mcp",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "transport": {
         "type": "stdio"
       },

@@ -3,7 +3,7 @@
 **Date:** 2026-06-08
 **Environment:** Node 18+ · Windows 11
 **Server:** `node dist/index.js` (75 tools + 2 resources)
-**Account:** live Resend account with 1 verified domain (`notification.stratacademy.com.br`, sa-east-1)
+**Account:** live Resend account with 1 verified domain (sa-east-1)
 
 ## Methodology
 

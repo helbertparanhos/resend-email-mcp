@@ -18,7 +18,7 @@ export const contactTools = [
       last_name: z.string().optional(),
       unsubscribed: z.boolean().optional().describe("Mark as unsubscribed (default false)"),
       properties: z
-        .record(z.unknown())
+        .record(z.string(), z.unknown())
         .optional()
         .describe("Custom property values keyed by property name"),
     }),
@@ -60,7 +60,7 @@ export const contactTools = [
       first_name: z.string().optional(),
       last_name: z.string().optional(),
       unsubscribed: z.boolean().optional(),
-      properties: z.record(z.unknown()).optional(),
+      properties: z.record(z.string(), z.unknown()).optional(),
     }),
     handler: async (a, client) => {
       const { id, ...rest } = a;
